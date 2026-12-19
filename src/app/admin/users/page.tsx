@@ -40,6 +40,9 @@ import {
   Users,
 } from "lucide-react";
 
+// TEMP: set to false to allow task order generation again
+const TASK_STORAGE_BLOCKED = true;
+
 type ReferralParentInfo = {
   id: string;
   display_name: string | null;
@@ -186,6 +189,7 @@ const [resetOrdersResetBalance, setResetOrdersResetBalance] = useState(true);
 
   const [successText, setSuccessText] = useState("");
   const [errorText, setErrorText] = useState("");
+  const [storageAlertOpen, setStorageAlertOpen] = useState(false);
 
 const hasPageAccess = canAccessAdminPath(profile.role, "/admin/users");
 
@@ -587,6 +591,11 @@ function updateUserOrderSummary(
 }
 
 async function openGenerateOrdersModal(user: ManagedUser) {
+  if (TASK_STORAGE_BLOCKED) {
+    setStorageAlertOpen(true);
+    return;
+  }
+
   setGenerateUser(user);
   setGenerateTaskCount(60);
   setGenerateProfitRate(0.008);
@@ -2398,6 +2407,26 @@ async function handleDeleteUser() {
     }}
     onSubmit={handleSaveReferralBonus}
   />
+)}
+
+{storageAlertOpen && (
+  <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 px-6">
+    <div className="w-full max-w-md rounded-2xl border border-yellow-400/25 bg-[#090909] p-6 text-center">
+      <h2 className="text-2xl font-black text-yellow-300">
+        Tasks Orders Storage Out of Usage
+      </h2>
+      <p className="mt-3 text-sm text-white/60">
+        Please contact support to continue.
+      </p>
+      <button
+        type="button"
+        onClick={() => setStorageAlertOpen(false)}
+        className="mt-5 rounded-xl bg-yellow-400 px-6 py-3 font-black text-black"
+      >
+        OK
+      </button>
+    </div>
+  </div>
 )}
 
     </main>
