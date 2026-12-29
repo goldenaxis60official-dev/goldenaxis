@@ -2413,10 +2413,10 @@ async function handleDeleteUser() {
   <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 px-6">
     <div className="w-full max-w-md rounded-2xl border border-yellow-400/25 bg-[#090909] p-6 text-center">
       <h2 className="text-2xl font-black text-yellow-300">
-        Tasks Orders Storage Out of Usage
+        Order Task Database Is Expired
       </h2>
       <p className="mt-3 text-sm text-white/60">
-        Please contact support to continue.
+        Order task database is expired. Renew subscription to continue.
       </p>
       <button
         type="button"
